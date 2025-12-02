@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تعلم الإنجليزية - منصة مجانية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            color: #333;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: #4f46e5;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .plan {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 2px solid;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .free {
+            border-color: #10b981;
+        }
+        
+        .premium {
+            border-color: #f59e0b;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+        
+        .btn-free {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+        
+        .btn-premium {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .features {
+            margin: 20px 0;
+            padding-right: 20px;
+        }
+        
+        .features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .lesson {
+            background: #f8fafc;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border-right: 5px solid #4f46e5;
+        }
+        
+        .locked {
+            opacity: 0.6;
+            position: relative;
+        }
+        
+        .lock-icon {
+            color: #ef4444;
+            margin-left: 10px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🇺🇸 منصة تعلم الإنجليزية</h1>
+            <p style="color: #666;">ابدأ مجاناً ثم تطور لمستويات متقدمة!</p>
+        </div>
+        
+        <!-- النسخة المجانية -->
+        <div class="plan free">
+            <h2 style="color: #10b981;">🆓 النسخة المجانية</h2>
+            <p><strong style="font-size: 2rem;">$0</strong>/شهر</p>
+            <ul class="features">
+                <li>✅ 3 دروس يومياً</li>
+                <li>✅ مفردات أساسية</li>
+                <li>✅ تمارين تفاعلية</li>
+                <li>✅ متابعة التقدم</li>
+                <li>❌ دروس متقدمة</li>
+                <li>❌ محادثات ذكاء اصطناعي</li>
+            </ul>
+            <button class="btn btn-free" onclick="startFree()">
+                ابدأ التعلم مجاناً
+            </button>
+        </div>
+        
+        <!-- النسخة المدفوعة -->
+        <div class="plan premium">
+            <div style="position: absolute; top: -10px; right: 20px; background: #f59e0b; color: white; padding: 5px 15px; border-radius: 20px;">
+                الأكثر شعبية
+            </div>
+            <h2 style="color: #f59e0b;">👑 النسخة المميزة</h2>
+            <p><strong style="font-size: 2rem;">$9.99</strong>/شهر</p>
+            <ul class="features">
+                <li>✅ دروس غير محدودة</li>
+                <li>✅ محادثات مع ذكاء اصطناعي</li>
+                <li>✅ شهادات معتمدة</li>
+                <li>✅ دعم فوري 24/7</li>
+                <li>✅ محتوى حصري</li>
+                <li>✅ تحديثات مستمرة</li>
+            </ul>
+            <button class="btn btn-premium" onclick="showPayment()">
+                اشترك الآن واحصل على 7 أيام تجريبية
+            </button>
+        </div>
+        
+        <!-- الدروس -->
+        <div style="margin: 40px 0;">
+            <h2 style="color: #4f46e5; margin-bottom: 20px;">📚 الدروس المتاحة</h2>
+            
+            <div class="lesson">
+                <h3>الدرس 1: التحيات والتعارف</h3>
+                <p>تعلم كيفية التحية والتقديم بالنفس</p>
+                <button class="btn btn-free" onclick="startLesson(1)">ابدأ الدرس</button>
+            </div>
+            
+            <div class="lesson">
+                <h3>الدرس 2: الأرقام من 1-100</h3>
+                <p>تعلم الأرقام واستخدامها في جمل</p>
+                <button class="btn btn-free" onclick="startLesson(2)">ابدأ الدرس</button>
+            </div>
+            
+            <div class="lesson locked">
+                <h3>الدرس 3: أفراد العائلة <span class="lock-icon">🔒</span></h3>
+                <p>أسماء أفراد العائلة والعلاقات</p>
+                <button class="btn" style="background: #9ca3af;" onclick="requirePremium()">
+                    يتطلب اشتراك
+                </button>
+            </div>
+        </div>
+        
+        <!-- قسم الدفع -->
+        <div id="paymentSection" style="display: none; background: #f0f9ff; padding: 20px; border-radius: 10px; margin-top: 30px;">
+            <h3 style="color: #0369a1;">💳 اكمل اشتراكك</h3>
+            <p>أنت على وشك الاشتراك في النسخة المميزة</p>
+            
+            <div style="background: white; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                <p><strong>المجموع:</strong> $9.99/شهر</p>
+                <p><small>7 أيام تجريبية، ثم تجديد تلقائي</small></p>
+            </div>
+            
+            <button class="btn btn-premium" onclick="completePayment()">
+                ادفع بواسطة PayPal
+            </button>
+            
+            <button class="btn" style="background: #6b7280; margin-top: 10px;" onclick="cancelPayment()">
+                إلغاء
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let freeLessonsUsed = 0;
+        const maxFreeLessons = 2;
+        
+        function startFree() {
+            alert('🎉 مرحباً بك في النسخة المجانية!\n\nيمكنك تجربة درسين مجاناً، ثم الاشتراك للاستمرار.');
+            freeLessonsUsed = 0;
+        }
+        
+        function startLesson(lessonNumber) {
+            if (freeLessonsUsed < maxFreeLessons) {
+                alert('بداية الدرس ' + lessonNumber + '\n\nهذا درس مجاني. باقي لك ' + (maxFreeLessons - freeLessonsUsed - 1) + ' دروس مجانية.');
+                freeLessonsUsed++;
+                
+                if (freeLessonsUsed >= maxFreeLessons) {
+                    setTimeout(() => {
+                        alert('🎯 أحسنت! استخدمت جميع الدروس المجانية.\n\nللوصول إلى جميع الدروس، قم بالترقية للنسخة المميزة.');
+                    }, 1000);
+                }
+            } else {
+                requirePremium();
+            }
+        }
+        
+        function requirePremium() {
+            alert('🔒 هذه الميزة تتطلب اشتراكاً مميزاً\n\nبـ $9.99 شهرياً تحصل على:\n• دروس غير محدودة\n• محادثات مع ذكاء اصطناعي\n• شهادات معتمدة\n• دعم فوري');
+            showPayment();
+        }
+        
+        function showPayment() {
+            document.getElementById('paymentSection').style.display = 'block';
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+        
+        function completePayment() {
+            alert('✅ تمت عملية الدفع بنجاح!\n\nمرحباً بك في النسخة المميزة. يمكنك الآن الوصول إلى جميع الدروس والمميزات.');
+            document.getElementById('paymentSection').style.display = 'none';
+            
+            // فتح جميع الدروس
+            document.querySelectorAll('.locked').forEach(lesson => {
+                lesson.classList.remove('locked');
+                lesson.querySelector('.lock-icon').remove();
+                const button = lesson.querySelector('button');
+                button.textContent = 'ابدأ الدرس';
+                button.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+                button.onclick = function() {
+                    alert('الدرس مفتوح الآن! 🎉');
+                };
+            });
+        }
+        
+        function cancelPayment() {
+            document.getElementById('paymentSection').style.display = 'none';
+        }
+        
+        // بدء النسخة المجانية تلقائياً
+        window.onload = startFree;
+    </script>
+</body>
+</html>
